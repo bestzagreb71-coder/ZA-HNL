@@ -400,7 +400,7 @@ async function makeVideo(){
  $("rct").textContent="Slažem video…";
  try{if(window.MTX&&MTX.on&&MTX.exp&&fr[0]){const it=await MTX.exp(W,H);fr.unshift({intro:it});dur.unshift(it.ms)}}catch(e){console.error(e)}
  const cv=mk(),cx=cv.getContext("2d");
- const drawF=(f,p)=>{if(f.fin){f.fin(p);return}if(f.base){cx.drawImage(f.base,0,0);const e=1-Math.pow(1-Math.min(1,p),3);cx.save();cx.beginPath();cx.rect(f.cl.x,f.cl.y,f.cl.w,f.cl.h);cx.clip();cx.globalAlpha=e;cx.drawImage(f.row,f.x-(1-e)*40,f.y);cx.restore()}else cx.drawImage(f,0,0)};
+ const drawF=(f,p)=>{if(f.intro){cx.drawImage(fr[1].base,0,0);f.intro.paint(cx,p*f.intro.ms);return}if(f.fin){f.fin(p);return}if(f.base){cx.drawImage(f.base,0,0);const e=1-Math.pow(1-Math.min(1,p),3);cx.save();cx.beginPath();cx.rect(f.cl.x,f.cl.y,f.cl.w,f.cl.h);cx.clip();cx.globalAlpha=e;cx.drawImage(f.row,f.x-(1-e)*40,f.y);cx.restore()}else cx.drawImage(f,0,0)};
  const total=dur.reduce((a,b)=>a+b,0),nm0=(cfg.club||"lineup").replace(/\W+/g,"_")+"_"+(cfg.fmt||"w");
  const paint=e=>{let a=0,i=0;while(i<dur.length-1&&e>=a+dur[i]){a+=dur[i];i++}cx.fillStyle=cfg.c2;cx.fillRect(0,0,W,H);const f=fr[i],into=e-a;if(i>0&&into<140&&!f.base&&!f.fin){drawF(fr[i-1],1);cx.globalAlpha=into/140;drawF(f,1);cx.globalAlpha=1}else drawF(f,into/dur[i])};
  try{if(window.VideoEncoder&&window.VideoFrame&&window.Mp4Muxer){
